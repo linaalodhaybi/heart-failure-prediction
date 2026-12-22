@@ -1,20 +1,40 @@
-# Heart disease 
-# project description
-This project aims to analyze medical data to address the challenge of identifying patients at risk of heart disease. Using multiple clinical attributes, the project applies classification techniques to categorize patients into defined risk groups.
+# Heart Failure Prediction
 
-In addition, clustering methods are used to group patients with similar characteristics, helping to uncover hidden patterns and common patient profiles within the data. By combining these approaches, the project provides meaningful insights that support early detection and improve data-driven decision making in healthcare.
+A data mining project that predicts heart disease from clinical attributes and looks for natural patient groups. University team project, King Saud University (IT326).
 
-# Motivation 
+## Data
 
-We chose this topic (predicting heart diseases) because it addresses a major health issue affecting many lives. By using classification techniques and clustering methods, we can enhance early diagnosis and provide effective preventive solutions. Analyzing multiple medical data points helps in accurately predicting the risk of heart diseases, assisting doctors in making quicker and more precise treatment decisions. This project aligns with modern trends in medicine and provides a practical application to improve healthcare. It also promotes the use of technology to offer innovative solutions in diagnosing and treating heart diseases.
+[Heart Failure Prediction Dataset](https://www.kaggle.com/datasets/fedesoriano/heart-failure-prediction) from Kaggle: 918 patients, 12 columns, 508 positive and 410 negative cases.
 
-# Student names
-Rose Alatawi 445203025
+## Method
 
-Rahaf Aldameqh 445202198
+1. **Preprocessing:** replaced impossible zero values in blood pressure and cholesterol with the median, capped outliers with the IQR method, encoded categories, and scaled numeric features.
+2. **Classification:** Decision Trees using entropy and Gini, each on three train/test splits.
+3. **Clustering:** K-Means with K = 2, 3, and 4.
 
-Qmash Alzabin 445201240
+## Results
 
-Ghadi Altamimi 445200298
+| Test size | Entropy accuracy | Gini accuracy |
+|---|---|---|
+| 20% | **81.5%** | 78.8% |
+| 30% | 77.2% | 77.5% |
+| 40% | 79.6% | 79.3% |
 
-Lina Alodhibi 445203108
+The best model, entropy with a 20% test set, reached 82.7% recall and 85.8% precision. Each figure comes from one random split. `evaluate.py` reproduces them.
+
+For clustering, K = 2 had the highest silhouette score (0.16), which still indicates weak separation.
+
+## Run it
+
+```bash
+pip install pandas numpy scikit-learn
+python evaluate.py
+```
+
+The full analysis is in `final_report.ipynb`. The notebooks were written for Google Colab, so change their `/content/sample_data/` paths to run them locally. Some summary tables in the report differ slightly from its own confusion matrices; the table above follows the matrices.
+
+This is a course project, not a medical tool.
+
+## Team
+
+Rose Alatawi, Rahaf Aldameqh, Qmash Alzabin, Ghadi Altamimi, Lina Alodhaybi. Original repository: [roseal3tb/IT326](https://github.com/roseal3tb/IT326).
